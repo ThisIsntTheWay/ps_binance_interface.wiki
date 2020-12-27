@@ -1,13 +1,15 @@
 # Autotrade usage
 This page teaches the usage of the module '**autoTrade.ps1**'.  
 
+__TOC__
+
 ## Overview
-'autoTrade.ps1' simply executes orders based on JSON data.  
+At its current stage,'autoTrade.ps1' simply executes orders based on JSON data.  
 This data is fed into the script, or rather bot, using files on the system.  
 
-It is not possible to feed data into this bot using alternate methods, although that's (possibly) just a quick edit away.  
+It is not possible to feed data into this bot using alternate methods just yet.  
 
-The bot expects JSON files to be under "**./automation/FILE.JSON**".  
+The bot expects JSON files to be located in "**./automation/FILE.JSON**".  
 Additionally, for logging purposes, the directory "**./log**" must also exist.  
 If none of these folders exist, they will be created.  
 
