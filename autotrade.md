@@ -101,4 +101,6 @@ Refer to the following table for an explanation of all these params:
 ### Explanation: sideMode
 Depending on the specified value, the bot will attempt to buy/sell with (quantity * sideMode):  
 * In the case of "**ASSET**", The bot will **spend as much of** 'quoteAsset' **available** to _achieve_ X amount of '**targetAsset**'.
+  * Example: Spend _as much_ **USDT** (quoteAsset) _as needed_ to obtain **500** (quantity) **XRP** (targetAsset).
 * In the case of "**QUOTE**", The bot will spend X amount of 'quoteAsset' to acquire 'targetAsset'.
+  * Example: Spend **200** (quantity) **USDT** (quoteAsset) to obtain **XRP** (targetAsset).
