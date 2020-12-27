@@ -9,7 +9,7 @@ It is not possible to feed data into this bot using alternate methods, although 
 
 The bot expects JSON files to be under "./automation/FILE.JSON".  
 Additionally, for logging purposes, the directory "./log" must also exist.  
-If none of these dirs exist, they will be created.  
+If none of these folders exist, they will be created.  
 
 ## Usage
 To start the bot, simply execute 'autoTrade.ps1'.  
@@ -39,3 +39,58 @@ These parameters can be overwritten with the following switches:
   * Specifies if **all** orders are to be treated as tests.
     * TRUE = Treat as test order.
     * FALSE = Treat as full orders.
+
+## JSON data structure
+Currently, the bot can handle only MARKET orders.  
+LIMIT orders are to be implemented.  
+
+Here's an example of a valid JSON market order:  
+```
+{
+	"Name": "BUY_ORDERS",
+	"Type": "MARKET",
+	"Orders": [
+		{
+			"description": "Test 1",
+			"targetAsset": "XRP",
+			"quoteAsset": "USDT",
+			"side": "BUY",
+			"sideMode": "QUOTE",
+			"quantity": "5000",
+			"schedule": "27.12.2020 18:38:14",
+			"options": [
+				{
+					"requireWallet": "TRUE",
+					"retryOnPrematurity": "TRUE",
+					"retryInterval": "5",
+					"resellAfterwards": "TRUE",
+					"resellInterval": "5",
+					"resellSideMode": "QUOTE",
+					"resellQuantity": "5"
+				}
+			]
+		}
+	]
+}
+```
+Here's an explanation of all JSON parameters:  
+| Entry                  	| Description                                                                                                                                                                                                    	| Datatype 	| Mandatory 	|
+|------------------------	|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|----------	|-----------	|
+| name                   	| Name of order collection                                                                                                                                                                                       	| STRING   	| Yes       	|
+| type                   	| Type of order (MARKET/LIMIT)                                                                                                                                                                                   	| STRING   	| No        	|
+| orders[]               	| Place all orders here                                                                                                                                                                                          	| ARRAY    	| Yes       	|
+| > description          	| Description for this order                                                                                                                                                                                     	| STRING   	| No        	|
+| > targetAsset          	| Target asset to buy/sell                                                                                                                                                                                       	| STRING   	| Yes       	|
+| > quoteAsset           	| Quote asset/Trading pair                                                                                                                                                                                       	| STRING   	| Yes       	|
+| > side                 	| Side of order book (Buy/sell)                                                                                                                                                                                  	| STRING   	| Yes       	|
+| > sideMode             	| Controls *how* the market order should buy/sell.<br>"QUOTE" = Buy/sell with (quantity * quoteAsset)<br>"ASSET" = Buy/sell with (quantity * targetAsset)<br><br>(Refer to 'side mode' for a better explanation) 	| STRING   	| Yes       	|
+| > quantity             	| Amount of targetAsset/quoteAsset to use with order                                                                                                                                                             	| STRING   	| Yes       	|
+| > schedule             	| When the *bot* should execute this order.<br>*MUST* be specified in the following format:<br>'dd.MM.yyyy HH:mm:ss'                                                                                             	| DATE     	| Yes       	|
+| > options[]            	| Set options for the CURRENT order                                                                                                                                                                              	| ARRAY    	| Yes       	|
+| - > requireWallet      	| TRUE = User must have sufficient quoteAsset in wallet<br>FALSE = Ignore wallet balance                                                                                                                         	| BOOL     	| Yes       	|
+| - > retryOnPrematurity 	| TRUE = Retry this order if it is ahead of schedule<br>FALSE = Discard this order if it is ahead of schedule                                                                                                    	| BOOL     	| Yes       	|
+| - > retryInterval      	| Amount of seconds to wait before retrying this order.<br>Only used if 'retryOnprematurity' is set to TRUE.                                                                                                     	| INT      	| Yes       	|
+| - > resellAfterwards   	| TRUE = Execute this order again with sideMode switched.<br>FALSE = Leave order as is once executed.                                                                                                            	| BOOL     	| No        	|
+| - > resellInterval     	| Amount of seconds to resell the order.<br>Only used if 'resellAfterwards' is set to TRUE.                                                                                                                      	| INT      	| No        	|
+| - > resellSideMode     	| *See 'sideMode'*                                                                                                                                                                                               	| STRING   	| Yes       	|
+| - > resellQuantity     	| *See 'quantity'*                                                                                                                                                                                               	| INT      	| Yes       	|
