@@ -14,5 +14,6 @@ The DB houses three tables:
 * userInfo
   * This table contains user wallet info.
 
-Each entry gets tagged with a ```date``` column.  
-Currently, data under **userInfo** does not get refreshed automatically or periodically.
+Each entry gets tagged with a date, located in the ```date``` column.  
+Currently, data under **userInfo** does not get refreshed automatically or periodically.  
+It must be manually updated using **main.ps1**.
