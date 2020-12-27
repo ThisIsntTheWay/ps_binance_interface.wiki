@@ -75,11 +75,7 @@ Here's an example of a valid JSON market order:
 				{
 					"requireWallet": "TRUE",
 					"retryOnPrematurity": "TRUE",
-					"retryInterval": "5",
-					"resellAfterwards": "TRUE",
-					"resellInterval": "5",
-					"resellSideMode": "QUOTE",
-					"resellQuantity": "5"
+					"retryInterval": "5"
 				}
 			]
 		}
@@ -103,10 +99,6 @@ Refer to the following table for an explanation of all these params:
 | - > requireWallet      	| TRUE = User must have sufficient quoteAsset in wallet<br>FALSE = Ignore wallet balance                                                                                                                         	| BOOL     	| Yes       	|
 | - > retryOnPrematurity 	| TRUE = Retry this order if it is ahead of schedule<br>FALSE = Discard this order if it is ahead of schedule                                                                                                    	| BOOL     	| Yes       	|
 | - > retryInterval      	| Amount of seconds to wait before retrying this order.<br>Only used if ```retryOnprematurity``` is set to TRUE.                                                                                                     	| INT      	| Yes       	|
-| - > resellAfterwards   	| TRUE = Execute this order again with ```sideMode``` switched.<br>FALSE = Leave order as is once executed.                                                                                                            	| BOOL     	| No        	|
-| - > resellInterval     	| Amount of seconds to resell the order.<br>Only used if ```resellAfterwards``` is set to TRUE.                                                                                                                      	| INT      	| No        	|
-| - > resellSideMode     	| *See ```sideMode```*                                                                                                                                                                                               	| STRING   	| Yes       	|
-| - > resellQuantity     	| *See ```quantity```*                                                                                                                                                                                               	| STRING      	| Yes       	|
 
 ### Explanation: sideMode
 Depending on the specified value, the bot will attempt to buy/sell with (quantity * sideMode):  
