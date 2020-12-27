@@ -5,13 +5,16 @@ This page teaches the usage of the module 'autoTrade.ps1'.
 'autoTrade.ps1' simply executes orders based on JSON data.  
 This data is fed into the script, or rather bot, using files on the system.  
 
-It is not possible to feed data into this bot using alternate methods, although that's just a quick edit away.  
+It is not possible to feed data into this bot using alternate methods, although that's (possibly) just a quick edit away.  
 
 The bot expects JSON files to be under "./automation/FILE.JSON".  
 Additionally, for logging purposes, the directory "./log" must also exist.  
 If none of these folders exist, they will be created.  
 
 ## Usage
+Prior to usage, you must have saved a valid API key and its corresponding secret into the SQLite DB 'bdb.db'.  
+To create this DB and populate it with correct data, execute "main.ps1" first!  
+
 To start the bot, simply execute 'autoTrade.ps1'.  
 With its default parameters - i.e. none supplied - , the following configuration applies:  
 * Log to console (in addition to file).
