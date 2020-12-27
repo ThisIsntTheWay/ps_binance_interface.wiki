@@ -115,9 +115,9 @@ Depending on the specified value, the bot will attempt to buy/sell with (quantit
 ### Explanation: liquidate
 Depending on the specified value, the bot will attempt to liquidate the entirety of the users ```targetAsset``` position.  
 This param accepts two values:  
-* All
+* ```All```
   * Sells ALL of the users ```targetAsset``` possessions.<br>This will set ```sideMode``` to _ASSET_.
-  * For best accuracy, this will make an API call to obtain user wallet info prior to execution.<br>This will not be saved into the _userInfo_ table to save time.
-* LastOrder
+  * For best accuracy, this will make an API call to obtain user wallet info prior to execution.<br>This data will not be stored in the _userInfo_ table to save time.
+* ```LastOrder```
   * Sells X amount of ```targetAsset``` obtained in the _last_ BUY order of the same ```targetAsset```.
   * The last order is identified by the highest ID in the SQLite DB.
