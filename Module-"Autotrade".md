@@ -6,6 +6,7 @@ This page documents the usage of the module '**autoTrade.ps1**'.
 * [Parameters](#parameters)
 * [JSON data structure](#json-data-structure)
   + [Explanation: sideMode](#explanation--sidemode)
+  + [Explanation: sideMode](#explanation--sidemode)
 
 ## Overview
 At its current stage,'autoTrade.ps1' simply executes orders based on JSON data.  
@@ -104,14 +105,14 @@ Refer to the following table for an explanation of all these params:
 | - > liquidate		      	| Controls whether or not this order should liquidate ```targetAsset```.<br>Only used if ```side``` is set to SELL.                                                                                                     	| BOOL     	| No       	|
 | - > liquidateMode      	| Controls how ```liquidation``` behaves.<br>Only used if ```liquidate``` is set to TRUE.                                                                                                     	| STRING   	| No       	|
 
-### Explanation: sideMode
+### Explanation: ```sideMode```
 Depending on the specified value, the bot will attempt to buy/sell with (quantity * sideMode):  
 * In the case of "**ASSET**", The bot will **spend as much of** 'quoteAsset' **available** to _achieve_ X amount of '**targetAsset**'.
   * Example: Spend _as much_ **USDT** ```(quoteAsset)``` _as needed_ to obtain **500** ```(quantity)``` **XRP** ```(targetAsset)```.
 * In the case of "**QUOTE**", The bot will spend X amount of 'quoteAsset' to acquire 'targetAsset'.
   * Example: Spend **200** ```(quantity)``` **USDT** ```(quoteAsset)``` to obtain **XRP** ```(targetAsset)```.  
 
-### Explanation: liquidate
+### Explanation: ```liquidate```
 Depending on the specified value, the bot will attempt to liquidate the entirety of the users ```targetAsset``` position.  
 This param accepts two values:  
 * All
