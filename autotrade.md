@@ -1,8 +1,6 @@
 # Autotrade usage
 This page teaches the usage of the module '**autoTrade.ps1**'.  
 
-__TOC__
-
 ## Overview
 At its current stage,'autoTrade.ps1' simply executes orders based on JSON data.  
 This data is fed into the script, or rather bot, using files on the system.  
