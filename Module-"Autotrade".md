@@ -120,4 +120,4 @@ This param accepts two values:
   * For best accuracy, this will make an API call to obtain user wallet info prior to execution.<br>This data will not be stored in the _userInfo_ table to save time.
 * ```LastOrder```
   * Sells X amount of ```targetAsset``` obtained in the _last_ BUY order of the same ```targetAsset```.
-  * The last order is identified by the highest ID in the SQLite DB.
+  * The last order is identified by the highest ID in the _orderInfo_ table.
