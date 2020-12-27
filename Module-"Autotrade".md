@@ -106,7 +106,7 @@ Refer to the following table for an explanation of all these params:
 | - > resellAfterwards   	| TRUE = Execute this order again with ```sideMode``` switched.<br>FALSE = Leave order as is once executed.                                                                                                            	| BOOL     	| No        	|
 | - > resellInterval     	| Amount of seconds to resell the order.<br>Only used if ```resellAfterwards``` is set to TRUE.                                                                                                                      	| INT      	| No        	|
 | - > resellSideMode     	| *See ```sideMode```*                                                                                                                                                                                               	| STRING   	| Yes       	|
-| - > resellQuantity     	| *See ```quantity```*                                                                                                                                                                                               	| INT      	| Yes       	|
+| - > resellQuantity     	| *See ```quantity```*                                                                                                                                                                                               	| STRING      	| Yes       	|
 
 ### Explanation: sideMode
 Depending on the specified value, the bot will attempt to buy/sell with (quantity * sideMode):  
