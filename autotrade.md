@@ -1,11 +1,19 @@
 # Autotrade usage
-This page teaches the usage of the module '**autoTrade.ps1**'.  
+This page documents the usage of the module '**autoTrade.ps1**'.  
+
+* [Overview](#overview)
+* [Usage](#usage)
+* [Parameters](#parameters)
+* [JSON data structure](#json-data-structure)
+  + [Explanation: sideMode](#explanation--sidemode)
 
 ## Overview
 At its current stage,'autoTrade.ps1' simply executes orders based on JSON data.  
-This data is fed into the script, or rather bot, using files on the system.  
+This data is fed into the script, or rather bot, using **files on the system**.  
+(It is not possible to feed data into this bot using alternate methods just yet.)  
 
-It is not possible to feed data into this bot using alternate methods just yet.  
+Additionally, this bot is incapable of automating trades based on a trading strategy.  
+It simply executes whatever it parses in those JSON files.  
 
 The bot expects JSON files to be located in "**./automation/FILE.JSON**".  
 Additionally, for logging purposes, the directory "**./log**" must also exist.  
@@ -16,6 +24,8 @@ If none of these folders exist, they will be created.
 ❗ To create this DB and populate it with correct data, execute "main.ps1" first!  
 
 To start the bot, simply execute '**autoTrade.ps1**'.  
+
+## Parameters
 With its default parameters - i.e. none supplied - , the following configuration applies:  
 * Log to console (in addition to file).
 * Dispatch all orders as tests.
