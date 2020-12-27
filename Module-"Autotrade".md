@@ -75,7 +75,9 @@ Here's an example of a valid JSON market order:
 				{
 					"requireWallet": "TRUE",
 					"retryOnPrematurity": "TRUE",
-					"retryInterval": "5"
+					"retryInterval": "5",
+					"liquidate": "FALSE",
+					"liquidateMode": "LastOrder"
 				}
 			]
 		}
@@ -99,10 +101,22 @@ Refer to the following table for an explanation of all these params:
 | - > requireWallet      	| TRUE = User must have sufficient quoteAsset in wallet<br>FALSE = Ignore wallet balance                                                                                                                         	| BOOL     	| Yes       	|
 | - > retryOnPrematurity 	| TRUE = Retry this order if it is ahead of schedule<br>FALSE = Discard this order if it is ahead of schedule                                                                                                    	| BOOL     	| Yes       	|
 | - > retryInterval      	| Amount of seconds to wait before retrying this order.<br>Only used if ```retryOnprematurity``` is set to TRUE.                                                                                                     	| INT      	| Yes       	|
+| - > liquidate		      	| Controls whether or not this order should liquidate ```targetAsset```.<br>Only used if ```side``` is set to SELL.                                                                                                     	| BOOL     	| No       	|
+| - > liquidateMode      	| Controls how ```liquidation``` behaves.<br>Only used if ```liquidate``` is set to TRUE.                                                                                                     	| STRING   	| No       	|
 
 ### Explanation: sideMode
 Depending on the specified value, the bot will attempt to buy/sell with (quantity * sideMode):  
 * In the case of "**ASSET**", The bot will **spend as much of** 'quoteAsset' **available** to _achieve_ X amount of '**targetAsset**'.
   * Example: Spend _as much_ **USDT** ```(quoteAsset)``` _as needed_ to obtain **500** ```(quantity)``` **XRP** ```(targetAsset)```.
 * In the case of "**QUOTE**", The bot will spend X amount of 'quoteAsset' to acquire 'targetAsset'.
-  * Example: Spend **200** ```(quantity)``` **USDT** ```(quoteAsset)``` to obtain **XRP** ```(targetAsset)```.
+  * Example: Spend **200** ```(quantity)``` **USDT** ```(quoteAsset)``` to obtain **XRP** ```(targetAsset)```.  
+
+### Explanation: liquidate
+Depending on the specified value, the bot will attempt to liquidate the entirety of the users ```targetAsset``` position.  
+This param accepts two values:  
+* All
+  * Sells ALL of the users ```targetAsset``` possessions.<br>This will set ```sideMode``` to _ASSET_.
+  * For best accuracy, this will make an API call to obtain user wallet info prior to execution.<br>This will not be saved into the _userInfo_ table to save time.
+* LastOrder
+  * Sells X amount of ```targetAsset``` obtained in the _last_ BUY order of the same ```targetAsset```.
+  * The last order is identified by the highest ID in the SQLite DB.
