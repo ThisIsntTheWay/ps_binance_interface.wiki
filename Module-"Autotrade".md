@@ -5,8 +5,8 @@ This page documents the usage of the module '**autoTrade.ps1**'.
 * [Usage](#usage)
 * [Parameters](#parameters)
 * [JSON data structure](#json-data-structure)
-  + [Explanation: sideMode](#explanation--sidemode)
-  + [Explanation: liquidate](#explanation--liquidate)
+  + [Explanation: sideMode](#explanation-sidemode)
+  + [Explanation: liquidate](#explanation-liquidate)
 
 ## Overview
 At its current stage,'autoTrade.ps1' simply executes orders based on JSON data.  
