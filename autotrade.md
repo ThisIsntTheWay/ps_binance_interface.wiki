@@ -74,7 +74,7 @@ Here's an example of a valid JSON market order:
 }
 ```
 Here's an explanation of all JSON parameters:  
-| Entry                  	| Description                                                                                                                                                                                                    	| Datatype 	| Mandatory 	|
+| Parameter                  	| Description                                                                                                                                                                                                    	| Datatype 	| Mandatory 	|
 |------------------------	|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|----------	|-----------	|
 | name                   	| Name of order collection                                                                                                                                                                                       	| STRING   	| Yes       	|
 | type                   	| Type of order (MARKET/LIMIT)                                                                                                                                                                                   	| STRING   	| No        	|
