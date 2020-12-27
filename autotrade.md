@@ -1,5 +1,5 @@
 # Autotrade usage
-This page teaches the usage of the module 'autoTrade.ps1'.  
+This page teaches the usage of the module '**autoTrade.ps1**'.  
 
 ## Overview
 'autoTrade.ps1' simply executes orders based on JSON data.  
@@ -7,15 +7,15 @@ This data is fed into the script, or rather bot, using files on the system.
 
 It is not possible to feed data into this bot using alternate methods, although that's (possibly) just a quick edit away.  
 
-The bot expects JSON files to be under "./automation/FILE.JSON".  
-Additionally, for logging purposes, the directory "./log" must also exist.  
+The bot expects JSON files to be under "**./automation/FILE.JSON**".  
+Additionally, for logging purposes, the directory "**./log**" must also exist.  
 If none of these folders exist, they will be created.  
 
 ## Usage
-Prior to usage, you must have saved a valid API key and its corresponding secret into the SQLite DB 'bdb.db'.  
-To create this DB and populate it with correct data, execute "main.ps1" first!  
+❗ Prior to usage, you must have saved a valid API key and its corresponding secret into the SQLite DB '**bdb.db**'.  
+❗ To create this DB and populate it with correct data, execute "main.ps1" first!  
 
-To start the bot, simply execute 'autoTrade.ps1'.  
+To start the bot, simply execute '**autoTrade.ps1**'.  
 With its default parameters - i.e. none supplied - , the following configuration applies:  
 * Log to console (in addition to file).
 * Dispatch all orders as tests.
@@ -44,7 +44,7 @@ These parameters can be overwritten with the following switches:
     * FALSE = Treat as full orders.
 
 ## JSON data structure
-Currently, the bot can handle only MARKET orders.  
+❗ Currently, the bot can handle only MARKET orders.  
 LIMIT orders are to be implemented.  
 
 Here's an example of a valid JSON market order:  
@@ -76,7 +76,7 @@ Here's an example of a valid JSON market order:
 	]
 }
 ```
-Here's an explanation of all JSON parameters:  
+Refer to the following table for an explanation of all these params:  
 | Parameter                  	| Description                                                                                                                                                                                                    	| Datatype 	| Mandatory 	|
 |------------------------	|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|----------	|-----------	|
 | name                   	| Name of order collection                                                                                                                                                                                       	| STRING   	| Yes       	|
@@ -97,3 +97,8 @@ Here's an explanation of all JSON parameters:
 | - > resellInterval     	| Amount of seconds to resell the order.<br>Only used if 'resellAfterwards' is set to TRUE.                                                                                                                      	| INT      	| No        	|
 | - > resellSideMode     	| *See 'sideMode'*                                                                                                                                                                                               	| STRING   	| Yes       	|
 | - > resellQuantity     	| *See 'quantity'*                                                                                                                                                                                               	| INT      	| Yes       	|
+
+### Explanation: sideMode
+Depending on the specified value, the bot will attempt to buy/sell with (quantity * sideMode):  
+* In the case of "**ASSET**", The bot will **spend as much of** 'quoteAsset' **available** to _achieve_ X amount of '**targetAsset**'.
+* In the case of "**QUOTE**", The bot will spend X amount of 'quoteAsset' to acquire 'targetAsset'.
